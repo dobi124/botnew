@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  cleanwhale-bot:
+    build: .
+    container_name: cleanwhale-bot
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    env_file:
+      - .env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
