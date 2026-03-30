@@ -110,7 +110,7 @@ async def check_month_counter(session, month):
                 'month': month['month']
             })
         }
-        async with session.post('https://employee.cleanwhale.de/orders',
+        async with session.post('https://employee.cleanwhale.de/orders/calendar',
                                 headers=headers,
                                 timeout=REQUEST_TIMEOUT,
                                 data=post_data) as resp:
@@ -145,7 +145,7 @@ async def get_days_with_orders(session, month):
             })
         }
 
-        async with session.post('https://employee.cleanwhale.de/orders',
+        async with session.post('https://employee.cleanwhale.de/orders/calendar',
                                 headers=headers,
                                 timeout=REQUEST_TIMEOUT,
                                 data=post_data) as resp:
@@ -199,7 +199,7 @@ async def take_order_by_id(session, order_id, token):
                 'serviceTypeId': '1'
             })
         }
-        async with session.post('https://employee.cleanwhale.de/orders',
+        async with session.post('https://employee.cleanwhale.de/orders/calendar',
                                 headers=headers,
                                 timeout=REQUEST_TIMEOUT,
                                 data=take_data) as resp:
@@ -252,7 +252,7 @@ async def process_day(session, day_info):
                     })
                 }
 
-                async with session.post('https://employee.cleanwhale.de/orders',
+                async with session.post('https://employee.cleanwhale.de/orders/calendar',
                                         headers=headers,
                                         timeout=REQUEST_TIMEOUT,
                                         data=post_data) as resp2:
@@ -343,7 +343,7 @@ async def process_day(session, day_info):
                 })
             }
 
-            async with session.post('https://employee.cleanwhale.de/orders',
+            async with session.post('https://employee.cleanwhale.de/orders/calendar',
                                     headers=headers,
                                     timeout=REQUEST_TIMEOUT,
                                     data=post_data) as resp2:
